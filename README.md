@@ -34,6 +34,12 @@ Pull request 只检查能不能 build，不会推送。
 
 ### 服务器
 
+**第一次换成新版**：先删掉旧的容器（占用 8086 的那个，和旧的 Tunnel 容器）和旧网络，否则新的启动不了：
+
+```bash
+docker ps -aq --filter publish=8086 | xargs -r docker rm -f; docker rm -f route-guide route-guide-tunnel 2>/dev/null; docker network rm route-guide-net 2>/dev/null; true
+```
+
 服务器只需要 Docker，不用源码、不用 Node。把 [deploy/docker-compose.yml](deploy/docker-compose.yml) 放到服务器任一文件夹（要改端口或用 Tunnel 的话，旁边再放一个 `.env`，格式见 `.env.example`）：
 
 ```bash
