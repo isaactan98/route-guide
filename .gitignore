@@ -1,0 +1,9 @@
+node_modules
+.nuxt
+.output
+.data
+.env
+.DS_Store
+dist
+.claude/settings.local.json
+_old-static-site

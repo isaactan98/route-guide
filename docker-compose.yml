@@ -1,0 +1,53 @@
+# 车友驾驶路线指南：在本机从源码 build（服务器拉 GitHub 镜像请用 deploy/docker-compose.yml）
+#   第一次 / 改了指南之后：   docker compose up -d --build
+#   连同 Tunnel 一起跑：     docker compose --profile tunnel up -d --build
+# 指南内容在 build 时打包进镜像，改完 guides/*.yml 要加 --build 重新生成
+
+services:
+  route-guide:
+    build:
+      context: .
+      args:
+        SITE_URL: ${SITE_URL:-}
+    image: route-guide:latest
+    container_name: route-guide
+    restart: unless-stopped
+    ports:
+      # 只给局域网 / Tailscale 访问用；走 Tunnel 的话可以删掉这段
+      - "${HOST_PORT:-8086}:80"
+    # 根文件系统只读，nginx 需要写的目录用内存 tmpfs
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - web
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest   # 稳定后建议锁定版本号
+    container_name: route-guide-tunnel
+    profiles: ["tunnel"]                   # 已有 cloudflared 的话不用开这个
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      - TUNNEL_TOKEN=${TUNNEL_TOKEN:-}       # 在 .env 填入；只开网页不需要
+    depends_on:
+      route-guide:
+        condition: service_healthy
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - web
+
+networks:
+  web:
+    name: route-guide-net

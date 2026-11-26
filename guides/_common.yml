@@ -1,0 +1,32 @@
+# 所有指南共用的安全须知与出车检查。
+# 某份指南想用自己的版本，就在那份指南里写 safety: 或 checklist:，格式同下。
+# tone 可选：redline（红）/ caution（黄）/ ember（橙）
+# icon 可用的名字见 app/components/LucideIcon.vue
+
+safety:
+  - tone: redline
+    icon: octagon-x
+    title: 严禁私设路障
+    body: 非警方人员担任 Traffic Marshal 拦车让车队通过，属违法行为。2026 年 8 月，Iskandar Puteri 警方就逮捕了两名在 Lebuh Kota Iskandar 圆环为超跑车队拦车的司机，并扣押车辆，案件依 1987 年陆路交通法令第 110 条调查，最高可罚 RM1,000。
+    note: Convoy 必须分散过灯、各自守规，掉队就等，别拦路。
+    source:
+      label: 来源：Bernama，2026 年 8 月 15 日
+      url: https://bernama.com/en/region/news.php?id=2594938
+
+  - tone: caution
+    icon: construction
+    title: 路况突发性
+    body: 园丘路段谨防砂石、凹洞、泥头车与油棕罗里，以及突然冲出的野生动物和家禽。雨后路面会有泥浆与落叶，抓地力大打折扣。
+    note: 弯道入弯前减速，视线看不到出口就当对面有车。
+
+  - tone: ember
+    icon: volume-x
+    title: 主场礼让
+    body: 深夜跑山请勿在住宅区与甘榜附近轰鸣排气、深踩油门。一次投诉就能让整条路被盯上，大家都没得跑。
+    note: 进村收油，出村再享受。保持车友良好形象。
+
+checklist:
+  - { icon: circle-gauge, text: 胎压与轮胎状况，冷胎别急着推 }
+  - { icon: lightbulb, text: 头灯、远光灯正常，夜跑园丘路几乎没路灯 }
+  - { icon: fuel, text: 油量充足，乡间小路油站稀少 }
+  - { icon: smartphone, text: 告诉家人路线，手机电量与离线地图备好 }

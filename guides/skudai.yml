@@ -1,0 +1,107 @@
+# Skudai & Kangkar Pulai 周边驾驶路线指南（网址：/skudai，跟文件名一样）
+# 坐标来源（全部公开资料）：
+#   Kangkar Pulai 1.55785,103.58633 (Wikipedia) · Gunung Pulai Hutan Lipur 1.59366,103.53417 (waterfallsofmalaysia)
+#   Pekan Nanas 1.50795,103.51078 (penang-traveltips) · Benut 1.64017,103.25912 (penang-traveltips)
+#   Kulai 1.66,103.60 · Kota Tinggi 1.74,103.90 (time-ok.com) · Mersing 2.430917,103.836113 (latlong.net)
+
+order: 1
+title:
+  - Skudai & Kangkar Pulai
+  - 周边驾驶路线指南
+subtitle: Skudai Driving & Route Guide
+start: Kangkar Pulai / Ulu Choh
+description: 专为本地车友打造的 Solo Run 散心路线与 Convoy 注意事项，起点 Kangkar Pulai / Ulu Choh。
+intro: 专为本地车友打造的 Solo Run 散心路线与 Convoy 注意事项。三条路线，从家门口的环线到周末的远途车队。
+heroCaption: 清晨 06:30 或深夜 22:30 后，路是你的
+club: Kangkar Pulai Drivers Circle
+updated: 2026 年 10 月
+
+routes:
+  - id: R1
+    type: solo
+    color: "#FF4500"
+    name: Kangkar Pulai ⇄ Ulu Choh 黄金散心环线
+    badge: Solo run 推荐
+    category: 日常夜跑 / 清晨 Solo Run / 底盘与操控体验
+    tags: ["#SoloRun", "#夜跑", "#清晨"]
+    recommend: 5
+    difficulty: 2
+    path:
+      - Kangkar Pulai 出发
+      - Jalan Kangkar Pulai 往 Ulu Choh
+      - Ulu Choh 乡村与园丘小路
+      - Pekan Nanas 路口转往 Gunung Pulai
+      - Gunung Pulai 山脚外围
+      - 环线返回 Kangkar Pulai
+    anchors:
+      - { name: Kangkar Pulai（起点）, lat: 1.55785, lng: 103.58633 }
+      - { name: Pekan Nanas, lat: 1.50795, lng: 103.51078 }
+      - { name: Gunung Pulai 山脚（Hutan Lipur）, lat: 1.59366, lng: 103.53417 }
+      - { name: Kangkar Pulai（返回）, lat: 1.55785, lng: 103.58633 }
+    features:
+      - 微起伏路线，连续小弯道，树林幽静
+      - 特定时段车流量低，适合享受机械声音与人车合一的律动感
+    time: 06:30 – 07:30 或 22:30 以后
+    timeIcon: sunrise
+    tips:
+      - 路面偏窄，单车道双向行驶，注意甘榜车和油棕罗里
+      - 盲弯多，切勿盲目超车
+    gauges: { curve: 72, surface: 55, light: 20 }
+
+  - id: R2
+    type: solo
+    color: "#F59E0B"
+    name: Kulai / Pekan Nanas 进阶郊区网
+    badge: 延伸 Solo 路线
+    category: 中距离弯道体验 & 乡间小路探索
+    tags: ["#SoloRun", "#乡间探索", "#悬挂测试"]
+    recommend: 4
+    difficulty: 3
+    path:
+      - 接 R1，从 Ulu Choh 继续
+      - Pekan Nanas 黄梨园一带
+      - 园丘 / 甘榜支路
+      - Benut（西海岸，远程延伸）
+    anchors:
+      - { name: Pekan Nanas（接 R1）, lat: 1.50795, lng: 103.51078 }
+      - { name: Benut, lat: 1.64017, lng: 103.25912 }
+    features:
+      - 黄梨园、油棕园与甘榜风光交织，延伸到 Benut 就接近西海岸
+      - 幽静直道与中速小弯结合，适合压马路
+      - 部分路段路基起伏明显，正好感受悬挂的回弹与支撑
+    time: 周末清晨 07:00 – 09:00
+    timeIcon: sun
+    tips:
+      - 路面起伏处高速通过容易托底，低趴车慢慢过
+      - 支路多且相似，先下载离线地图
+    gauges: { curve: 45, surface: 40, light: 15 }
+
+  - id: R3
+    type: convoy
+    color: "#38BDF8"
+    name: Kota Tinggi 旧路 / Mersing 方向
+    badge: 车队 Convoy 首选
+    category: 周末车友会 (Convoy) / 远途聚会
+    tags: ["#车队推荐", "#Convoy", "#周末"]
+    recommend: 4
+    difficulty: 3
+    path:
+      - Kulai 集合
+      - Jalan Kulai – Kota Tinggi
+      - Kota Tinggi 市镇
+      - 往 Mersing 方向，可随时折返
+    anchors:
+      - { name: Kulai（集合点）, lat: 1.66, lng: 103.60 }
+      - { name: Kota Tinggi, lat: 1.74, lng: 103.90 }
+      - { name: Mersing, lat: 2.430917, lng: 103.836113 }
+    features:
+      - 车道较宽，长缓坡起伏，弯道节奏流畅
+      - 最有长途巡航的拉力感，适合车队保持队形
+    time: 周末早上 07:30 集合出发
+    timeIcon: users
+    tips:
+      - 联邦主干道，罗里与巴士多，车队用巡航节奏，别压速
+      - Kota Tinggi – Mersing 段有事故黑区，雨季部分路段易淹，出发前查路况
+    gauges: { curve: 55, surface: 70, light: 35 }
+
+# safety / checklist 没写就用 guides/_common.yml 的通用版本

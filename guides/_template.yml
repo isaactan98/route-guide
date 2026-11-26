@@ -1,0 +1,50 @@
+# 新指南模板：复制这个文件，改名成例如 kluang.yml，填好内容，
+# 重新 build（docker compose up -d --build）就会出现在首页，网址是 /kluang。
+#
+# 规则：
+#   - 文件名就是网址，用英文小写、数字、- 或 _；以 _ 开头的文件不会被当成指南。
+#   - YAML 用空格缩进（不要用 Tab），同一层要对齐。
+#   - 文字里有 # 或 : 开头的内容，要用双引号包起来，例如 "#SoloRun"、"#FF4500"。
+
+order: 10                       # 首页排序，数字小的排前面（可不写）
+title:                          # 每一项一行
+  - 某某地区
+  - 周边驾驶路线指南
+subtitle: Example Driving & Route Guide
+start: 起点地名
+description: 分享链接（WhatsApp / Facebook）和搜索引擎显示的一句话介绍
+intro: 首页卡片和指南开头显示的介绍。
+heroCaption: 仪表盘下面的一句话
+club: 车友会名字
+updated: 2026 年 11 月
+# cover: /covers/kluang.jpg     # 分享链接时显示的图片（可不写）。图片放在 public/covers/，需要先设定 .env 的 SITE_URL
+
+routes:
+  - id: R1                      # 同一份指南里不要重复
+    type: solo                  # solo 或 convoy
+    color: "#FF4500"            # 地图线条颜色，常用：#FF4500 橙 / #F59E0B 黄 / #38BDF8 蓝 / #A78BFA 紫 / #34D399 绿
+    name: 路线名称
+    badge: 一句短标签
+    category: 适合什么场合
+    tags: ["#SoloRun"]
+    recommend: 4                # 推荐指数 1–5
+    difficulty: 2               # 难度 1–5
+    path:                       # 卡片上的文字路径
+      - 第一段
+      - 第二段
+      - 第三段
+    # 地图用的坐标点（至少两个）：起点 → 途经点 → 终点。环线就让最后一个点等于起点。
+    # 在 Google Maps 上长按某处就能复制坐标（前面是 lat，后面是 lng）。
+    anchors:
+      - { name: 起点, lat: 1.5, lng: 103.7 }
+      - { name: 终点, lat: 1.6, lng: 103.8 }
+    features:
+      - 路线特点一
+      - 路线特点二
+    time: 06:30 – 08:00
+    timeIcon: sunrise           # 可用的图标名见 app/components/LucideIcon.vue（sunrise / sun / sunset / moon / users / clock）
+    tips:
+      - 驾驶贴士一
+    gauges: { curve: 50, surface: 60, light: 30 }   # 弯道密集度 / 路面平整度 / 路灯照明，0–100
+
+# safety: / checklist:  不写就用 guides/_common.yml 的通用版本

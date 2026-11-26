@@ -1,0 +1,10 @@
+node_modules
+.nuxt
+.output
+.data
+.env
+.git
+.claude
+_old-static-site
+*.md
+dist

@@ -1,0 +1,49 @@
+# 服务器用：直接拉 GitHub Actions build 好的镜像，服务器不需要源码也不需要 Node。
+# 把这个文件（和 .env，可选）放到服务器任一文件夹，然后：
+#   第一次启动：          docker compose up -d
+#   更新到最新版：        docker compose pull && docker compose up -d
+#   连同 Tunnel 一起跑：   docker compose --profile tunnel up -d
+
+services:
+  route-guide:
+    image: ghcr.io/isaactan98/route-guide:latest
+    container_name: route-guide
+    restart: unless-stopped
+    ports:
+      # 只给局域网 / Tailscale 访问用；走 Tunnel 的话可以删掉这段
+      - "${HOST_PORT:-8086}:80"
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - web
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest   # 稳定后建议锁定版本号
+    container_name: route-guide-tunnel
+    profiles: ["tunnel"]
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      - TUNNEL_TOKEN=${TUNNEL_TOKEN:-}       # 在 .env 填入
+    depends_on:
+      route-guide:
+        condition: service_healthy
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - web
+
+networks:
+  web:
+    name: route-guide-net

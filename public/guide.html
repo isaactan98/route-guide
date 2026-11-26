@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="UTF-8"><title>正在跳转…</title>
+<script>
+  // 旧网址 guide.html?g=skudai → 新网址 /skudai
+  var g = new URLSearchParams(location.search).get('g');
+  location.replace(g && /^[a-z0-9_-]+$/i.test(g) ? '/' + g : '/');
+</script></head><body><a href="/">回到全部指南</a></body></html>
