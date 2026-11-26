@@ -1,5 +1,6 @@
 # 第一步：用 Node 把 Nuxt 网站 build 成静态 HTML
-FROM node:22-alpine AS build
+# 生成的是纯静态 HTML，跟 CPU 架构无关：只在 build 机器的原生架构跑一次（省掉 arm64 模拟的时间）
+FROM --platform=$BUILDPLATFORM node:22-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund --ignore-scripts
